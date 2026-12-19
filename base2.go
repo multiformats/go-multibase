@@ -39,7 +39,7 @@ func decodeBinaryString(s string) ([]byte, error) {
 	data := make([]byte, len(s)>>3)
 
 	for i, dstIndex := 0, 0; i < len(s); i = i + 8 {
-		value, err := strconv.ParseInt(s[i:i+8], 2, 0)
+		value, err := strconv.ParseUint(s[i:i+8], 2, 8)
 		if err != nil {
 			return nil, fmt.Errorf("error while conversion: %s", err)
 		}

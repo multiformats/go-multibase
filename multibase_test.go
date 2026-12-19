@@ -297,3 +297,11 @@ func BenchmarkDecode(b *testing.B) {
 		})
 	}
 }
+
+func TestBase2RejectsSignedInput(t *testing.T) {
+	for _, bad := range []string{"0-0000001", "0+0000001", "0-1", "0+1"} {
+		if _, got, err := Decode(bad); err == nil {
+			t.Fatalf("Decode(%q) unexpectedly succeeded with %x", bad, got)
+		}
+	}
+}
